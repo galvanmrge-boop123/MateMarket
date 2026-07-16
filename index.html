@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MateMarket - Grupo 4 (5to B - Colegio Andino)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between font-sans">
+
+    <div class="fixed top-0 left-0 right-0 z-50 shadow-2xl">
+        <header class="bg-slate-800 border-b border-slate-700">
+            <div class="max-w-7xl mx-auto px-6 py-3 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <h1 class="text-2xl font-black tracking-wider text-emerald-400 flex items-center gap-2">
+                    <i class="fa-solid fa-calculator"></i> MATEMARKET - GRUPO 4
+                </h1>
+                
+                <div class="flex items-center gap-3">
+                    <span class="text-xs bg-slate-900 border border-emerald-500/30 px-3 py-1.5 rounded-full text-emerald-400 font-semibold flex items-center gap-1.5 shadow-sm shadow-emerald-500/10">
+                        <i class="fa-solid fa-school"></i> Colegio Andino — 5to B
+                    </span>
+                    <div class="bg-slate-950/60 p-1.5 px-2.5 rounded-lg border border-slate-700 flex items-center justify-center">
+                        <img src="https://andino.edu.pe/img/new-logo.png" alt="Logo Colegio Andino" class="h-7 w-auto object-contain">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="bg-slate-900 border-b border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-6 py-3">
+                <nav class="flex flex-col md:flex-row gap-4 items-center justify-between w-full">
+                    <div>
+                        <button onclick="switchSection('sec-app')" id="btn-sec-app" 
+                                class="w-full md:w-auto px-5 py-2 rounded-xl text-xs md:text-sm font-black transition-all text-emerald-400 bg-slate-800 border border-emerald-500/30 shadow-md shadow-emerald-500/5">
+                            <i class="fa-solid fa-cash-register mr-1.5"></i> Aplicación
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-1.5 w-full md:w-auto justify-end">
+                        <button onclick="switchSection('sec-sobre-proyecto')" id="btn-sec-sobre-proyecto" 
+                                class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-400 hover:text-slate-200">
+                            <i class="fa-solid fa-book-open mr-1.5"></i> Sobre el Proyecto
+                        </button>
+                        <button onclick="switchSection('sec-integrantes')" id="btn-sec-integrantes" 
+                                class="px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-400 hover:text-slate-200">
+                            <i class="fa-solid fa-users mr-1.5"></i> Acerca de Nosotros
+                        </button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 pt-52 sm:pt-44 pb-12 w-full flex-grow">
+
+        <section id="sec-app" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-4">
+                
+                <div class="bg-slate-800/80 p-3 rounded-2xl border border-slate-700/60 shadow-md">
+                    <span class="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 px-1">
+                        <i class="fa-solid fa-filter text-emerald-400 mr-1"></i> Filtrar Categorías de Productos
+                    </span>
+                    <div class="flex gap-2 overflow-x-auto pb-1 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent justify-start">
+                        <button onclick="filterCategory('todos')" id="cat-todos" class="category-chip active text-xs font-bold px-4 py-2 rounded-xl transition-all whitespace-nowrap bg-emerald-500 text-slate-950 shadow-md">
+                            Todos
+                        </button>
+                        <button onclick="filterCategory('snacks_piqueos')" id="cat-snacks_piqueos" class="category-chip text-xs font-bold px-4 py-2 rounded-xl transition-all whitespace-nowrap bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-750">
+                            Snacks / Piqueos
+                        </button>
+                        <button onclick="filterCategory('cereales_desayunos')" id="cat-cereales_desayunos" class="category-chip text-xs font-bold px-4 py-2 rounded-xl transition-all whitespace-nowrap bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-750">
+                            Cereales y Desayunos
+                        </button>
+                        <button onclick="filterCategory('abarrotes')" id="cat-abarrotes" class="category-chip text-xs font-bold px-4 py-2 rounded-xl transition-all whitespace-nowrap bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-750">
+                            Abarrotes
+                        </button>
+                        <button onclick="filterCategory('bebidas')" id="cat-bebidas" class="category-chip text-xs font-bold px-4 py-2 rounded-xl transition-all whitespace-nowrap bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-750">
+                            Bebidas
+                        </button>
+                        <button onclick="filterCategory('libreria')" id="cat-libreria" class="category-chip text-xs font-bold px-4 py-2 rounded-xl transition-all whitespace-nowrap bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-750">
+                            Librería
+                        </button>
+                        <button onclick="filterCategory('limpieza_higiene')" id="cat-limpieza_higiene" class="category-chip text-xs font-bold px-4 py-2 rounded-xl transition-all whitespace-nowrap bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-750">
+                            Limpieza e Higiene
+                        </button>
+                    </div>
+                </div>
+
+                <h2 class="text-xl font-bold text-white flex items-center gap-2 pt-2">
+                    <i class="fa-solid fa-store text-emerald-400"></i> Productos Disponibles
+                    <span class="text-xs text-slate-400 font-normal">(Máximo 10 unidades por producto)</span>
+                </h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="products-grid">
+                </div>
+            </div>
+
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-2xl sticky top-44 space-y-6">
+                    
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2 border-b border-slate-700 pb-3">
+                        <i class="fa-solid fa-receipt text-emerald-400"></i> Boleta de Venta
+                    </h2>
+
+                    <div class="space-y-4 bg-slate-900 p-4 rounded-xl border border-slate-800">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">
+                                Descuentos Consecutivos (%)
+                            </label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-slate-500 font-bold text-xs">
+                                        1°
+                                    </span>
+                                    <input type="number" id="discount1" placeholder="0" min="0" max="100" value="0"
+                                           class="w-full bg-slate-950 border border-slate-700 rounded-lg pl-7 pr-2 py-2 text-sm font-semibold text-white focus:outline-none focus:border-emerald-500 transition-all text-center"
+                                           oninput="calculateTotals()">
+                                </div>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-slate-500 font-bold text-xs">
+                                        2°
+                                    </span>
+                                    <input type="number" id="discount2" placeholder="0" min="0" max="100" value="0"
+                                           class="w-full bg-slate-950 border border-slate-700 rounded-lg pl-7 pr-2 py-2 text-sm font-semibold text-white focus:outline-none focus:border-emerald-500 transition-all text-center"
+                                           oninput="calculateTotals()">
+                                </div>
+                            </div>
+                            <span id="equiv-discount-badge" class="block text-[10px] text-emerald-400 mt-1.5 font-medium italic hidden">
+                                Descuento único equivalente: 0.00%
+                            </span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Modo de IGV (18%)</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="flex items-center gap-2 cursor-pointer bg-slate-950 p-2 rounded-lg border border-slate-800 text-xs font-medium">
+                                    <input type="radio" name="igv-type" value="plus" checked onchange="calculateTotals()"
+                                           class="text-emerald-500 focus:ring-emerald-500 bg-slate-900 border-slate-700">
+                                    <span>+ IGV (18%)</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer bg-slate-950 p-2 rounded-lg border border-slate-800 text-xs font-medium">
+                                    <input type="radio" name="igv-type" value="included" onchange="calculateTotals()"
+                                           class="text-emerald-500 focus:ring-emerald-500 bg-slate-900 border-slate-700">
+                                    <span>IGV Incluido</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-slate-400">Items Seleccionados</span>
+                        <div id="ticket-items" class="bg-slate-950 p-3 rounded-xl border border-slate-800 max-h-48 overflow-y-auto space-y-2 text-xs">
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="flex justify-between text-slate-400">
+                            <span>Suma de Items:</span>
+                            <span class="font-semibold text-slate-200" id="res-base">S/. 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-rose-400">
+                            <span>Descuento:</span>
+                            <span class="font-semibold" id="res-discount">- S/. 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400 pt-2 border-t border-slate-800/60">
+                            <span>Subtotal (Neto):</span>
+                            <span class="font-semibold text-slate-200" id="res-subtotal">S/. 0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-400">
+                            <span>IGV (18%):</span>
+                            <span class="font-semibold text-slate-200" id="res-igv">S/. 0.00</span>
+                        </div>
+                        
+                        <div class="pt-3 border-t-2 border-dashed border-slate-800 flex justify-between items-end">
+                            <div>
+                                <span class="block text-[10px] font-bold uppercase tracking-widest text-emerald-400">Importe Total</span>
+                                <span class="text-2xl font-black text-white" id="res-total">S/. 0.00</span>
+                            </div>
+                            <button onclick="clearQuantities()" class="text-xs text-rose-400 hover:text-rose-300 underline font-medium">
+                                Limpiar Todo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-sobre-proyecto" class="hidden max-w-5xl mx-auto space-y-12 py-4">
+            <div class="text-center space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                    5to B — Colegio Andino
+                </span>
+                <h2 class="text-3xl font-extrabold text-white">MateMarket - Proyecto de Aritmética Comercial</h2>
+                <p class="text-slate-400">El análisis matemático aplicado a una experiencia comercial real</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-slate-800/70 rounded-2xl border border-slate-700/60 overflow-hidden shadow-xl">
+                <div class="h-64 md:h-full min-h-[240px] w-full relative">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=600" 
+                         alt="Matemáticas en Pizarra" 
+                         class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-slate-900/40 via-transparent to-transparent"></div>
+                </div>
+                
+                <div class="p-6 md:p-8 space-y-5">
+                    <h3 class="text-xl font-black text-emerald-400 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question"></i> ¿Qué es MateMarket?
+                    </h3>
+                    <ul class="space-y-4 text-sm text-slate-300 leading-relaxed list-none">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 mt-1"><i class="fa-solid fa-check text-xs"></i></span>
+                            <span>Una iniciativa pedagógica diseñada para trasladar la teoría de la aritmética comercial a la práctica escolar.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 mt-1"><i class="fa-solid fa-check text-xs"></i></span>
+                            <span>Un entorno de simulación estructurado donde los estudiantes experimentan y entienden el funcionamiento financiero de un comercio real.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400 mt-1"><i class="fa-solid fa-check text-xs"></i></span>
+                            <span>Un proyecto centrado en el análisis riguroso de cómo las matemáticas financieras rigen cada transacción y decisión de presupuesto.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-4 max-w-3xl mx-auto">
+                <h3 class="text-xl font-bold text-white text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-emerald-400"></i> Aritmética Comercial Aplicada
+                </h3>
+                <p class="text-xs text-slate-400 text-center -mt-4">Conceptos matemáticos analizados en el proyecto</p>
+                
+                <div class="space-y-3" id="accordion-container">
+                    
+                    <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden transition-colors duration-200">
+                        <button onclick="toggleAccordion(1)" class="w-full p-5 text-left flex justify-between items-center hover:bg-slate-700/30 transition-colors">
+                            <span class="flex items-center gap-3 font-bold text-slate-100">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-percent text-sm"></i></span>
+                                Porcentajes
+                            </span>
+                            <i id="arrow-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div id="content-1" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-900/40">
+                            <p class="p-5 text-sm text-slate-300 border-t border-slate-700/40 leading-relaxed">
+                                Comprensión y cálculo sistemático de las relaciones de proporcionalidad para determinar variaciones, incrementos y bases sobre los precios de los artículos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden transition-colors duration-200">
+                        <button onclick="toggleAccordion(2)" class="w-full p-5 text-left flex justify-between items-center hover:bg-slate-700/30 transition-colors">
+                            <span class="flex items-center gap-3 font-bold text-slate-100">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-tags text-xs"></i></span>
+                                Descuentos Sucesivos
+                            </span>
+                            <i id="arrow-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div id="content-2" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-900/40">
+                            <p class="p-5 text-sm text-slate-300 border-t border-slate-700/40 leading-relaxed">
+                                Aplicación consecutiva de reducciones de valor porcentual, donde el segundo descuento se aplica sobre el monto ya rebajado por el primero, evaluando matemáticamente su impacto real mediante un descuento único equivalente.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden transition-colors duration-200">
+                        <button onclick="toggleAccordion(3)" class="w-full p-5 text-left flex justify-between items-center hover:bg-slate-700/30 transition-colors">
+                            <span class="flex items-center gap-3 font-bold text-slate-100">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-chart-line text-xs"></i></span>
+                                Utilidad
+                            </span>
+                            <i id="arrow-3" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div id="content-3" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-900/40">
+                            <p class="p-5 text-sm text-slate-300 border-t border-slate-700/40 leading-relaxed">
+                                Análisis de la diferencia positiva entre los ingresos por ventas y los costos de adquisición, determinando el margen real de ganancia.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden transition-colors duration-200">
+                        <button onclick="toggleAccordion(4)" class="w-full p-5 text-left flex justify-between items-center hover:bg-slate-700/30 transition-colors">
+                            <span class="flex items-center gap-3 font-bold text-slate-100">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-circle-minus text-xs"></i></span>
+                                Pérdida
+                            </span>
+                            <i id="arrow-4" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div id="content-4" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-900/40">
+                            <p class="p-5 text-sm text-slate-300 border-t border-slate-700/40 leading-relaxed">
+                                Evaluación matemática de las variaciones negativas cuando los costos de operación superan a los ingresos, analizando cómo mitigar el desbalance financiero.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden transition-colors duration-200">
+                        <button onclick="toggleAccordion(5)" class="w-full p-5 text-left flex justify-between items-center hover:bg-slate-700/30 transition-colors">
+                            <span class="flex items-center gap-3 font-bold text-slate-100">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-coins text-xs"></i></span>
+                                IGV (Impuesto General a las Ventas)
+                            </span>
+                            <i id="arrow-5" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                        </button>
+                        <div id="content-5" class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out bg-slate-900/40">
+                            <p class="p-5 text-sm text-slate-300 border-t border-slate-700/40 leading-relaxed">
+                                Cálculo técnico del impuesto del 18% obligatorio en el territorio nacional, comprendiendo matemáticamente la diferencia entre agregarlo (+ IGV) o desglosarlo (IGV Incluido).
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="space-y-6 pt-6">
+                <div class="text-center space-y-1">
+                    <h3 class="text-xl font-bold text-white flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-calculator text-emerald-400"></i> Modelos Matemáticos y Fórmulas Empleadas
+                    </h3>
+                    <p class="text-xs text-slate-400">Demostración teórica de las ecuaciones analíticas de la calculadora</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700/60 space-y-3">
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest block"><i class="fa-solid fa-tags mr-1.5"></i> 1. Descuentos Sucesivos</span>
+                        <p class="text-xs text-slate-300 leading-relaxed">Permite calcular el porcentaje de reducción único equivalente a dos descuentos consecutivos aplicados.</p>
+                        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-center font-mono text-emerald-400 text-xs sm:text-sm shadow-inner">
+                            D<sub>u</sub> = [ d<sub>1</sub> + d<sub>2</sub> - (d<sub>1</sub> &times; d<sub>2</sub>) / 100 ] % <br>
+                            P<sub>neto</sub> = P<sub>base</sub> &times; (1 - D<sub>u</sub> / 100)
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700/60 space-y-3">
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest block"><i class="fa-solid fa-receipt mr-1.5"></i> 2. Impuesto General a las Ventas (IGV)</span>
+                        <p class="text-xs text-slate-300 leading-relaxed">La calculadora procesa dos modelos lógicos según las exigencias fiscales.</p>
+                        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 text-center font-mono text-emerald-400 text-xs sm:text-sm shadow-inner space-y-1">
+                            <div>Modo +IGV: IGV = P<sub>neto</sub> &times; 0.18</div>
+                            <div class="border-t border-slate-800/60 pt-1">Modo Incluido: IGV = P<sub>final</sub> - (P<sub>final</sub> / 1.18)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sec-integrantes" class="hidden max-w-5xl mx-auto space-y-8 py-4">
+            <div class="text-center space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">5to B — Colegio Andino</span>
+                <h2 class="text-3xl font-extrabold text-white">Acerca de Nosotros</h2>
+                <p class="text-slate-400">Responsabilidades y funciones en el desarrollo de MateMarket</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-between hover:border-emerald-500/30 transition-all shadow-lg">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-lg font-bold">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white leading-tight">Barzola Rojas</h3>
+                                <p class="text-xs text-slate-400">Kiara Rubí</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 px-3 py-1 rounded border border-emerald-500/20 w-fit">
+                            <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Coordinadora</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Organiza el trabajo, distribuye tareas y supervisa el cumplimiento de los objetivos del proyecto.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-between hover:border-emerald-500/30 transition-all shadow-lg">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-lg font-bold">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white leading-tight">Carrera López</h3>
+                                <p class="text-xs text-slate-400">Alisson Valeria de los Ángeles</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 px-3 py-1 rounded border border-emerald-500/20 w-fit">
+                            <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Diseñadora Web</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Desarrolla y administra la aplicación web utilizada para el proyecto.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-between hover:border-emerald-500/30 transition-all shadow-lg">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-lg font-bold">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white leading-tight">Díaz Meza</h3>
+                                <p class="text-xs text-slate-400">Dulce Briza del Mar</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 px-3 py-1 rounded border border-emerald-500/20 w-fit">
+                            <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Responsable de Publicidad</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Diseña los flyers y el material de difusión del proyecto Matemarket.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-between hover:border-emerald-500/30 transition-all shadow-lg">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-lg font-bold">
+                                <i class="fa-solid fa-boxes-stacked"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white leading-tight">Llerena Mauricio</h3>
+                                <p class="text-xs text-slate-400">Andrea Laura</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 px-3 py-1 rounded border border-emerald-500/20 w-fit">
+                            <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Encargada de Logística</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Coordina la organización de los materiales y actividades necesarias para el proyecto.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-between hover:border-emerald-500/30 transition-all shadow-lg">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-lg font-bold">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white leading-tight">Munive Parra</h3>
+                                <p class="text-xs text-slate-400">Luciana Alejandra</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 px-3 py-1 rounded border border-emerald-500/20 w-fit">
+                            <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Responsable de Presentación</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Prepara y lleva los papelotes y recursos de exposición en clase.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 flex flex-col justify-between hover:border-emerald-500/30 transition-all shadow-lg">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-full flex items-center justify-center text-lg font-bold">
+                                <i class="fa-solid fa-truck-ramp-box"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white leading-tight">Ruiz Orga</h3>
+                                <p class="text-xs text-slate-400">Angelo Patrick</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 px-3 py-1 rounded border border-emerald-500/20 w-fit">
+                            <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider">Responsable de Abastecimiento</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Gestiona la adquisición y stock de los productos físicos para la simulación de tienda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 py-4 border-t border-slate-800 text-center text-xs text-slate-500">
+        &copy; 2026 MateMarket — Grupo 4 — 5to B — Colegio Andino. Todos los derechos reservados.
+    </footer>
+
+    <script>
+        // 1. Catálogo Completo de Productos Clasificados (25 Items)
+        const products = [
+            // Snacks / Piqueos
+            { id: 1, category: "snacks_piqueos", name: "Cuates", price: 1.50, image: "https://peruvianboxofficial.com/cdn/shop/files/image_29b4b4db-8e92-48c5-ba33-5124ae5a44bf_4472x.jpg?v=1685384707", quantity: 0 },
+            { id: 2, category: "snacks_piqueos", name: "Cuates Twist", price: 1.20, image: "https://casablanca.tufacel.com/assets/uploads/afbc19f4453ac54900f2fe6250145bdf.jpg", quantity: 0 },
+            { id: 3, category: "snacks_piqueos", name: "Piqueos Bolsaza", price: 4.00, image: "https://plazavea.vteximg.com.br/arquivos/ids/32427760-300-300/20565469.jpg?v=638951458820330000", quantity: 0 },
+            { id: 4, category: "snacks_piqueos", name: "Piqueos Picante", price: 2.20, image: "https://metroio.vtexassets.com/arquivos/ids/649242/Piqueo-Snax-Queso-Picante-190g-1-353126.jpg?v=639162778791400000", quantity: 0 },
+            { id: 5, category: "snacks_piqueos", name: "InkaChips BBQ & Cebolla", price: 2.50, image: "https://wongfood.vtexassets.com/arquivos/ids/650836-800-auto?v=638278041833030000&width=800&height=auto&aspect=true", quantity: 0 },
+            
+            // Cereales y Desayunos
+            { id: 6, category: "cereales_desayunos", name: "Cereal Zuck", price: 4.00, image: "https://perufarma.com.pe/wp-content/uploads/2022/02/3.png", quantity: 0 },
+            { id: 7, category: "cereales_desayunos", name: "Cereal Chock", price: 4.00, image: "https://metroio.vtexassets.com/arquivos/ids/583245-800-auto?v=638804758323230000&width=800&height=auto&aspect=true", quantity: 0 },
+            { id: 8, category: "cereales_desayunos", name: "Zucaritas", price: 17.90, image: "https://i5.walmartimages.com.mx/mg/gm/3pp/asr/5e49e107-fd18-40c5-bdf5-8bb8dab12dd9.ab7bea69016b2e3d9d58fa80d3b9eb7e.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF", quantity: 0 },
+            { id: 9, category: "cereales_desayunos", name: "Flocos Grossos", price: 5.60, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi2X1FGxRGH2EmKmJi__YW7vis7onZl29dNIt60VQ4LkfCy3IWViUVLHfv&s=10", quantity: 0 },
+            { id: 10, category: "cereales_desayunos", name: "Nesquik", price: 5.90, image: "https://www.nestle-cereals.com/global/sites/g/files/qirczx806/files/2025-02/The%20pack%203D%20768x1006.png", quantity: 0 },
+            
+            // Abarrotes
+            { id: 11, category: "abarrotes", name: "Ajinomen de Pollo", price: 2.10, image: "https://plazavea.vteximg.com.br/arquivos/ids/26507625-450-450/20354535.jpg?v=638212901143170000", quantity: 0 },
+            { id: 12, category: "abarrotes", name: "Atún", price: 4.50, image: "https://vegaperu.vtexassets.com/arquivos/ids/171975/1900943.jpg?v=639165262714370000", quantity: 0 },
+            { id: 13, category: "abarrotes", name: "Polvo para Hornear", price: 1.90, image: "https://plazavea.vteximg.com.br/arquivos/ids/34332048-450-450/24242.jpg?v=639124909905300000", quantity: 0 },
+            { id: 14, category: "abarrotes", name: "Elbow Macaroni", price: 7.20, image: "https://images.ctfassets.net/43ibah8kumsy/6KD0K43GeLdz1paZ9dIPE9/138051d52a7dc94127a444def029207d/Barilla_Cellentani_Pasta.png", quantity: 0 },
+            { id: 15, category: "abarrotes", name: "Leche Anchor", price: 5.90, image: "https://tiendanestle.pe/cdn/shop/files/7613287384003_1.jpg?v=1691527779", quantity: 0 },
+
+            // Bebidas
+            { id: 16, category: "bebidas", name: "Monster Energizante", price: 8.50, image: "https://www.infobae.com/resizer/v2/3R2SHD3RORE35AOUVL6MM3YWWQ.jpg?auth=d8d447f959ce2f3c65f6afb3ed84a4c5ded1bf3f4f3d2aecd44f296fed8bed1d&smart=true&width=350&height=197&quality=85", quantity: 0 },
+            { id: 17, category: "bebidas", name: "Jugo de Mango", price: 4.00, image: "https://www.smartnfinal.com.mx/wp-content/uploads/2018/01/97255-JUGO-NECTAR-DE-MANGO-JUMEZ-1.89-L.jpg", quantity: 0 },
+
+            // Librería
+            { id: 18, category: "libreria", name: "Lapiceros Brillantes x16", price: 20.00, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQXCNY2OczGCKhBRABNc8vSAaJeK-qbIAaJaXv_8uquyo3DMS50Uptpcg&s=10", quantity: 0 },
+            { id: 19, category: "libreria", name: "Marcadores Colores x24", price: 35.00, image: "https://production-tailoy-repo-magento-statics.s3.amazonaws.com/imagenes/872x872/productos/i/p/l/plumon-artesco-fine-liner-dpta-sketchx24-48757-default-1.jpg", quantity: 0 },
+            { id: 20, category: "libreria", name: "Lapiceros x12", price: 18.00, image: "https://production-tailoy-repo-magento-statics.s3.amazonaws.com/imagenes/872x872/productos/i/b/o/boligrafo-ove-tri-x-032-x-12-colores-46223-default-1.jpg", quantity: 0 },
+            { id: 21, category: "libreria", name: "Marcadores x12", price: 24.00, image: "https://http2.mlstatic.com/D_NQ_NP_771019-MLU72148593904_102023-O.webp", quantity: 0 },
+            { id: 22, category: "libreria", name: "Libros x6", price: 9.90, image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTblIrDDxjPfrIr9Aq7wWrMP5zNFRSSeh8c3NL92WsckPVhlsXsxZLCJr0&&s=10", quantity: 0 },
+
+            // Limpieza e Higiene
+            { id: 23, category: "limpieza_higiene", name: "Detergente Ariel", price: 35.00, image: "https://promart.vteximg.com.br/arquivos/ids/8492285-1000-1000/147711.jpg?v=639174868678500000", quantity: 0 },
+            { id: 24, category: "limpieza_higiene", name: "Jabón Dove", price: 4.90, image: "https://plazavea.vteximg.com.br/arquivos/ids/29522389-512-512/20146113.jpg", quantity: 0 },
+            { id: 25, category: "limpieza_higiene", name: "Colgate Pasta Dental", price: 6.50, image: "https://vegaperu.vtexassets.com/arquivos/ids/157022-800-450?v=637618917351500000&width=800&height=450&aspect=true", quantity: 0 }
+        ];
+
+        let activeCategory = "todos";
+
+        window.onload = () => {
+            renderProducts();
+            calculateTotals();
+        };
+
+        // 2. Sistema de Pestañas/Filtros por Categoría (Exclusivo de la App)
+        function filterCategory(catId) {
+            activeCategory = catId;
+            
+            // Actualizar estilo visual de los botones de categoría
+            document.querySelectorAll('.category-chip').forEach(btn => {
+                btn.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-slate-900', 'text-slate-400', 'hover:text-white', 'hover:bg-slate-750');
+            });
+
+            const activeBtn = document.getElementById(`cat-${catId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-900', 'text-slate-400', 'hover:text-white', 'hover:bg-slate-750');
+                activeBtn.classList.add('bg-emerald-500', 'text-slate-950', 'shadow-md');
+            }
+
+            renderProducts();
+        }
+
+        // 3. Renderizado Dinámico de los Productos según filtro activo
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const filteredProducts = activeCategory === "todos" 
+                ? products 
+                : products.filter(p => p.category === activeCategory);
+
+            grid.innerHTML = filteredProducts.map(p => `
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:border-slate-600 shadow transition-all flex flex-col justify-between">
+                    <div class="h-32 w-full bg-slate-900 relative">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover opacity-85" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=200'">
+                        <span class="absolute top-2 right-2 bg-slate-950/80 text-emerald-400 font-bold px-2 py-0.5 rounded text-xs border border-emerald-500/20">
+                            S/. ${p.price.toFixed(2)}
+                        </span>
+                    </div>
+
+                    <div class="p-3 space-y-3">
+                        <h3 class="font-bold text-xs text-white line-clamp-1">${p.name}</h3>
+                        
+                        <div class="flex items-center justify-between bg-slate-950 p-1.5 rounded-lg border border-slate-800">
+                            <button onclick="changeQty(${p.id}, -1)" class="w-8 h-8 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-minus text-xs"></i>
+                            </button>
+                            <span id="qty-${p.id}" class="font-bold text-sm text-slate-100 w-6 text-center">${p.quantity}</span>
+                            <button onclick="changeQty(${p.id}, 1)" class="w-8 h-8 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 4. Lógica de Modificación de Cantidad
+        function changeQty(productId, change) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const newQty = product.quantity + change;
+
+            if (newQty >= 0 && newQty <= 10) {
+                product.quantity = newQty;
+                
+                // Actualizar número en la interfaz inmediatamente
+                const qtyLabel = document.getElementById(`qty-${productId}`);
+                if (qtyLabel) qtyLabel.innerText = newQty;
+                
+                calculateTotals();
+            }
+        }
+
+        // 5. Cálculo Analítico de Boleta (IGV, Descuentos Sucesivos)
+        function calculateTotals() {
+            let baseAccumulated = 0;
+            const ticketContainer = document.getElementById('ticket-items');
+            let ticketHTML = '';
+
+            products.forEach(p => {
+                if (p.quantity > 0) {
+                    const lineTotal = p.price * p.quantity;
+                    baseAccumulated += lineTotal;
+
+                    ticketHTML += `
+                        <div class="flex justify-between items-center py-1 border-b border-slate-900 last:border-0">
+                            <div class="flex-grow pr-2">
+                                <span class="font-bold text-emerald-400">${p.quantity}x</span> 
+                                <span class="text-slate-300">${p.name}</span>
+                            </div>
+                            <div class="text-right whitespace-nowrap">
+                                <span class="text-slate-500 text-[10px] mr-1">(S/. ${p.price.toFixed(2)})</span>
+                                <span class="font-semibold text-slate-200">S/. ${lineTotal.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            if (ticketHTML === '') {
+                ticketHTML = `<p class="text-slate-500 italic text-center py-4">No hay productos en la boleta</p>`;
+            }
+            ticketContainer.innerHTML = ticketHTML;
+
+            // --- Lógica de descuentos consecutivos ---
+            const d1Input = document.getElementById('discount1');
+            const d2Input = document.getElementById('discount2');
+
+            let d1 = parseFloat(d1Input.value) || 0;
+            let d2 = parseFloat(d2Input.value) || 0;
+
+            // Validar límites entre 0 y 100
+            if (d1 < 0) { d1 = 0; d1Input.value = 0; }
+            if (d1 > 100) { d1 = 100; d1Input.value = 100; }
+            if (d2 < 0) { d2 = 0; d2Input.value = 0; }
+            if (d2 > 100) { d2 = 100; d2Input.value = 100; }
+
+            // Calcular Descuento Único Equivalente
+            let discountPercent = 0;
+            if (d1 > 0 || d2 > 0) {
+                discountPercent = d1 + d2 - ((d1 * d2) / 100);
+            }
+
+            // Mostrar el badge con el descuento equivalente si hay descuentos aplicados
+            const badge = document.getElementById('equiv-discount-badge');
+            if (discountPercent > 0) {
+                badge.innerText = `Descuento único equiv.: ${discountPercent.toFixed(2)}%`;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const igvMode = document.querySelector('input[name="igv-type"]:checked').value;
+            const IGV_RATE = 0.18;
+
+            let discountAmount = 0;
+            let subtotal = 0;
+            let igvAmount = 0;
+            let finalTotal = 0;
+
+            if (baseAccumulated > 0) {
+                discountAmount = baseAccumulated * (discountPercent / 100);
+                const baseWithDiscount = baseAccumulated - discountAmount;
+
+                if (igvMode === 'plus') {
+                    subtotal = baseWithDiscount;
+                    igvAmount = subtotal * IGV_RATE;
+                    finalTotal = subtotal + igvAmount;
+                } else {
+                    finalTotal = baseWithDiscount;
+                    subtotal = finalTotal / (1 + IGV_RATE);
+                    igvAmount = finalTotal - subtotal;
+                }
+            }
+
+            document.getElementById('res-base').innerText = `S/. ${baseAccumulated.toFixed(2)}`;
+            document.getElementById('res-discount').innerText = `- S/. ${discountAmount.toFixed(2)}`;
+            document.getElementById('res-subtotal').innerText = `S/. ${subtotal.toFixed(2)}`;
+            document.getElementById('res-igv').innerText = `S/. ${igvAmount.toFixed(2)}`;
+            document.getElementById('res-total').innerText = `S/. ${finalTotal.toFixed(2)}`;
+        }
+
+        // 6. Botón de Reajuste / Limpiar Todo
+        function clearQuantities() {
+            products.forEach(p => {
+                p.quantity = 0;
+            });
+            document.getElementById('discount1').value = 0;
+            document.getElementById('discount2').value = 0;
+            renderProducts();
+            calculateTotals();
+        }
+
+        // 7. Lógica de Acordeón para la Sección de Teoría Matemática
+        function toggleAccordion(id) {
+            const currentContent = document.getElementById(`content-${id}`);
+            const currentArrow = document.getElementById(`arrow-${id}`);
+            const isCurrentlyOpen = currentContent.style.maxHeight && currentContent.style.maxHeight !== '0px';
+
+            for (let i = 1; i <= 5; i++) {
+                const content = document.getElementById(`content-${i}`);
+                const arrow = document.getElementById(`arrow-${i}`);
+                if (content && arrow) {
+                    content.style.maxHeight = '0px';
+                    arrow.classList.remove('rotate-180');
+                    content.parentElement.classList.remove('border-emerald-500/40');
+                }
+            }
+
+            if (!isCurrentlyOpen) {
+                currentContent.style.maxHeight = currentContent.scrollHeight + "px";
+                currentArrow.classList.add('rotate-180');
+                currentContent.parentElement.classList.add('border-emerald-500/40');
+            }
+        }
+
+        // 8. Enrutamiento SPA (Single Page Application)
+        function switchSection(sectionId) {
+            document.querySelectorAll('main > section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            const buttons = ['sec-app', 'sec-sobre-proyecto', 'sec-integrantes'];
+            buttons.forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                if (!btn) return;
+                
+                if (id === sectionId) {
+                    btn.classList.add('text-emerald-400', 'bg-slate-800', 'border-emerald-500/30');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('text-emerald-400', 'bg-slate-800', 'border-emerald-500/30');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
